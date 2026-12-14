@@ -42,7 +42,8 @@ mkdir "$work/mac"
 cp -R "$work/derived/Build/Products/Release/foo_infinite.component" "$work/mac/"
 bundle="$work/mac/foo_infinite.component"
 binary="$bundle/Contents/MacOS/foo_infinite"
-lipo -verify_arch arm64 x86_64 "$binary"
+lipo -archs "$binary"
+lipo "$binary" -verify_arch arm64 x86_64
 nm -gU "$binary" | grep '_foobar2000_get_interface'
 codesign -s - --force "$bundle"
 codesign --verify --strict "$bundle"
