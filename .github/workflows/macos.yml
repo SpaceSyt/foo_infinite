@@ -1,0 +1,23 @@
+name: macOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["*.h", "*.cpp", "build-mac.sh", ".github/workflows/macos.yml"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test and build universal component
+        run: bash build-mac.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: foo_infinite-mac
+          path: build/foo_infinite-mac.fb2k-component
+          if-no-files-found: error
